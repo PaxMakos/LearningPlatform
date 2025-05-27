@@ -66,7 +66,7 @@ fun LoginPageScreen(navController: NavController, viewModel: LoginPageViewModel 
         loginResult?.let { result ->
             LaunchedEffect(result) {
                 if (result) {
-                    navController.navigate("home")
+                    navController.navigate("courses")
                 }
             }
             if (!result) {

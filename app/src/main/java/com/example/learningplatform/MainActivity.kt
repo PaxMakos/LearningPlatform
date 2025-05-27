@@ -41,10 +41,11 @@ class MainActivity : ComponentActivity() {
                             val viewModel: LoginPageViewModel by viewModels()
                             LoginPageScreen(navController, viewModel= viewModel)
                         }
-                        composable("home") {
+                        composable("courses") {
                             // Replace with your HomeScreen composable
                             Text(text = "Home Screen", modifier = Modifier.padding(16.dp))
                         }
+
                     }
                 }
             }
