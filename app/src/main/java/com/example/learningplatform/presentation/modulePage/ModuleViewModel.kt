@@ -2,7 +2,6 @@ package com.example.learningplatform.presentation.modulePage
 
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
-import com.example.learningplatform.data.dataclasses.Lesson
 import com.example.learningplatform.data.dataclasses.Module
 import com.example.learningplatform.data.dataclasses.ModuleLesson
 import dagger.hilt.android.lifecycle.HiltViewModel
