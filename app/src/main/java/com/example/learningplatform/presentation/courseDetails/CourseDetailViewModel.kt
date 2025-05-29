@@ -6,6 +6,7 @@ import com.example.learningplatform.data.dataclasses.Course
 import com.example.learningplatform.data.dataclasses.CourseElement
 import com.example.learningplatform.data.dataclasses.CourseModule
 import com.example.learningplatform.data.dataclasses.CourseQuiz
+import com.example.learningplatform.presentation.titleBar.TitleBarViewModel
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
 
@@ -64,16 +65,18 @@ class CourseDetailViewModel @Inject constructor(
                 val id = module.module_ID
                 val name = module.module_name
                 val orderNumber = module.order_number
+                var added = false
 
                 for (i in _courseElements.indices) {
                     val element = _courseElements[i]
-                    if (element == null || element.order_number < orderNumber) {
+                    if (element == null || element.order_number > orderNumber) {
                         _courseElements.add(i, CourseElement(id, name, false, orderNumber))
+                        added = true
                         break
                     }
                 }
 
-                if (_courseElements.none { it?.Id == id }) {
+                if (!added) {
                     _courseElements.add(CourseElement(id, name, false, orderNumber))
                 }
             }
@@ -84,16 +87,18 @@ class CourseDetailViewModel @Inject constructor(
                 val id = quiz.quiz_ID
                 val name = quiz.quiz_name
                 val orderNumber = quiz.order_number
+                var added = false
 
                 for (i in _courseElements.indices) {
                     val element = _courseElements[i]
-                    if (element == null || element.order_number < orderNumber) {
+                    if (element == null || element.order_number > orderNumber) {
                         _courseElements.add(i, CourseElement(id, name, true, orderNumber))
+                        added = true
                         break
                     }
                 }
 
-                if (_courseElements.none { it?.Id == id }) {
+                if (!added) {
                     _courseElements.add(CourseElement(id, name, true, orderNumber))
                 }
             }

@@ -29,7 +29,9 @@ import com.example.learningplatform.presentation.loginPage.LoginPageViewModel
 import com.example.learningplatform.presentation.loginPage.LoginPageScreen
 import com.example.learningplatform.presentation.titleBar.TitleBar
 import com.example.learningplatform.presentation.titleBar.TitleBarViewModel
+import dagger.hilt.android.AndroidEntryPoint
 
+@AndroidEntryPoint
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -74,8 +76,7 @@ class MainActivity : ComponentActivity() {
                             arguments = listOf(navArgument("courseId") { type = NavType.StringType })
                         ) { backStackEntry ->
                             val courseId = backStackEntry.arguments?.getString("courseId")?.toInt() ?: 0
-                            val viewModel: CourseDetailViewModel by viewModels()
-                            CourseDetailScreen(courseId, navController, viewModel = viewModel)
+                            CourseDetailScreen(courseId, navController)
                             titleBarViewModel.updateTitle("Course Detail")
                         }
 
