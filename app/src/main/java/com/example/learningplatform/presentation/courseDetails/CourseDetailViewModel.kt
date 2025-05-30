@@ -6,7 +6,6 @@ import com.example.learningplatform.data.dataclasses.Course
 import com.example.learningplatform.data.dataclasses.CourseElement
 import com.example.learningplatform.data.dataclasses.CourseModule
 import com.example.learningplatform.data.dataclasses.CourseQuiz
-import com.example.learningplatform.presentation.titleBar.TitleBarViewModel
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
 
