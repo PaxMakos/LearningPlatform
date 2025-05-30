@@ -132,7 +132,7 @@ fun CourseDetailScreen(courseId: Int, navController: NavController, viewModel: C
                             )
                             Button(
                                 onClick = {
-                                    Log.d("CourseDetailScreen", "Element ${index + 1} details clicked")
+                                    navController.navigate("module/${element.Id}")
                                 },
                                 modifier = Modifier.padding(end = 16.dp, top =4.dp, bottom = 4.dp)
                             ) {

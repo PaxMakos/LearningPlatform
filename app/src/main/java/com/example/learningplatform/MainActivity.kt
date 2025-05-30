@@ -23,6 +23,7 @@ import com.example.learningplatform.presentation.coursesPage.CoursesListPageScre
 import com.example.learningplatform.presentation.coursesPage.CoursesPageViewModel
 import com.example.learningplatform.presentation.loginPage.LoginPageScreen
 import com.example.learningplatform.presentation.loginPage.LoginPageViewModel
+import com.example.learningplatform.presentation.modulePage.ModuleScreen
 import com.example.learningplatform.presentation.titleBar.TitleBar
 import com.example.learningplatform.presentation.titleBar.TitleBarViewModel
 import com.example.learningplatform.ui.theme.LearningPlatformTheme
@@ -76,7 +77,14 @@ class MainActivity : ComponentActivity() {
                             CourseDetailScreen(courseId, navController)
                             titleBarViewModel.updateTitle("Course Detail")
                         }
-
+                        composable(
+                            "module/{moduleId}",
+                            arguments = listOf(navArgument("moduleId") { type = NavType.IntType })
+                        ) { backStackEntry ->
+                            val moduleId = backStackEntry.arguments?.getInt("moduleId") ?: 0
+                            ModuleScreen(moduleId, navController)
+                            titleBarViewModel.updateTitle("Module")
+                        }
                     }
                 }
             }
