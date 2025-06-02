@@ -21,6 +21,7 @@ import androidx.navigation.navArgument
 import com.example.learningplatform.presentation.courseDetails.CourseDetailScreen
 import com.example.learningplatform.presentation.coursesPage.CoursesListPageScreen
 import com.example.learningplatform.presentation.coursesPage.CoursesPageViewModel
+import com.example.learningplatform.presentation.lessonPage.LessonPageScreen
 import com.example.learningplatform.presentation.loginPage.LoginPageScreen
 import com.example.learningplatform.presentation.loginPage.LoginPageViewModel
 import com.example.learningplatform.presentation.modulePage.ModuleScreen
@@ -56,7 +57,7 @@ class MainActivity : ComponentActivity() {
                 ) { innerPadding ->
                     NavHost(
                         navController = navController,
-                        startDestination = "login",
+                        startDestination = "lesson/1",
                         modifier = Modifier.padding(innerPadding)
                     ) {
                         composable("login") {
@@ -84,6 +85,14 @@ class MainActivity : ComponentActivity() {
                             val moduleId = backStackEntry.arguments?.getInt("moduleId") ?: 0
                             ModuleScreen(moduleId, navController)
                             titleBarViewModel.updateTitle("Module")
+                        }
+                        composable(
+                            "lesson/{lessonId}",
+                            arguments = listOf(navArgument("lessonId") { type = NavType.IntType })
+                        ) { backStackEntry ->
+                            val lessonId = backStackEntry.arguments?.getInt("lessonId") ?: 0
+                            LessonPageScreen(lessonId)
+                            titleBarViewModel.updateTitle("Lesson")
                         }
                     }
                 }
