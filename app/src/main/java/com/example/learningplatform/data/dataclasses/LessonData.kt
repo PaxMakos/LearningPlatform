@@ -17,3 +17,9 @@ data class Lesson(
     val lesson_name: String,
     val lesson_content: File
 )
+
+data class LessonPreProcessed(
+    val lesson_ID: Int,
+    val lesson_name: String,
+    val lesson_content: String
+)
