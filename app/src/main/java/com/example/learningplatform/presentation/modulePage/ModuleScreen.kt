@@ -69,7 +69,7 @@ fun ModuleScreen(moduleId: Int, navController: NavController, viewModel: ModuleV
                         )
                         Button (
                             onClick = {
-                                Log.d("CourseDetailScreen", "Element ${index + 1} details clicked")
+                                navController.navigate("lesson/${element.lesson_ID}")
                             },
                             modifier = Modifier.padding(end = 16.dp, top =4.dp, bottom = 4.dp)
                         ) {

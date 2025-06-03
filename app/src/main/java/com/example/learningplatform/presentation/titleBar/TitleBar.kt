@@ -26,7 +26,7 @@ fun TitleBar(viewModel: TitleBarViewModel, navController: NavController) {
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(bottom = 16.dp, top = 8.dp),
+            .padding(bottom = 16.dp, top = 24.dp),
         horizontalArrangement = Arrangement.SpaceAround,
         verticalAlignment = Alignment.CenterVertically
     ) {
