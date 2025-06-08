@@ -30,7 +30,7 @@ fun ModuleScreen(moduleId: Int, navController: NavController, viewModel: ModuleV
     viewModel.getModuleDetails(moduleId)
 
     // Get the module and lessons from the ViewModel
-    val module = viewModel.module.value ?: viewModel.placeholderModule
+    val module = viewModel.module.value
     val lessons = viewModel.lessons
 
     Column(
@@ -38,55 +38,65 @@ fun ModuleScreen(moduleId: Int, navController: NavController, viewModel: ModuleV
             .fillMaxSize()
             .padding(16.dp)
     ) {
-        Text(
-            text = module.module_name,
-            style = MaterialTheme.typography.headlineMedium,
-            modifier = Modifier.padding(bottom = 16.dp)
-        )
+        if (module == null) {
+            Text(
+                text = "Loading module details...",
+                style = MaterialTheme.typography.headlineMedium,
+                modifier = Modifier.padding(bottom = 16.dp)
+            )
+        }
+        else {
+            Text(
+                text = module.module_name ,
+                style = MaterialTheme.typography.headlineMedium,
+                modifier = Modifier.padding(bottom = 16.dp)
+            )
 
-        LazyColumn {
-            items(lessons.size) { index ->
-                val element = lessons[index]
-                if( element != null) {
-                    Row (
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(start = 2.dp, end = 2.dp)
-                            .border(
-                                width = 0.5.dp,
-                                color = Color.Black
-                            ),
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.SpaceBetween
-                    ) {
+            LazyColumn {
+                items(lessons.size) { index ->
+                    val element = lessons[index]
+                    if( element != null) {
+                        Row (
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(start = 2.dp, end = 2.dp)
+                                .border(
+                                    width = 0.5.dp,
+                                    color = Color.Black
+                                ),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.SpaceBetween
+                        ) {
+                            Text(
+                                text = element.lesson_name,
+                                style = TextStyle(
+                                    fontSize = 16.sp,
+                                    fontWeight = FontWeight.Medium
+                                ),
+                                modifier = Modifier.padding(start = 16.dp)
+                            )
+                            Button (
+                                onClick = {
+                                    navController.navigate("lesson/${element.lesson_ID}")
+                                },
+                                modifier = Modifier.padding(end = 16.dp, top =4.dp, bottom = 4.dp)
+                            ) {
+                                Text(text = "Details")
+                            }
+                        }
+                    } else {
                         Text(
-                            text = element.lesson_name,
+                            text = "Element ${index + 1}: No details available",
                             style = TextStyle(
                                 fontSize = 16.sp,
                                 fontWeight = FontWeight.Medium
                             ),
-                            modifier = Modifier.padding(start = 16.dp)
+                            modifier = Modifier.padding(bottom = 8.dp)
                         )
-                        Button (
-                            onClick = {
-                                navController.navigate("lesson/${element.lesson_ID}")
-                            },
-                            modifier = Modifier.padding(end = 16.dp, top =4.dp, bottom = 4.dp)
-                        ) {
-                            Text(text = "Details")
-                        }
                     }
-                } else {
-                    Text(
-                        text = "Element ${index + 1}: No details available",
-                        style = TextStyle(
-                            fontSize = 16.sp,
-                            fontWeight = FontWeight.Medium
-                        ),
-                        modifier = Modifier.padding(bottom = 8.dp)
-                    )
                 }
             }
+
         }
 
     }
