@@ -25,6 +25,8 @@ import com.example.learningplatform.presentation.lessonPage.LessonPageScreen
 import com.example.learningplatform.presentation.loginPage.LoginPageScreen
 import com.example.learningplatform.presentation.loginPage.LoginPageViewModel
 import com.example.learningplatform.presentation.modulePage.ModuleScreen
+import com.example.learningplatform.presentation.quiz.QuestionPage
+import com.example.learningplatform.presentation.quiz.QuizPage
 import com.example.learningplatform.presentation.titleBar.TitleBar
 import com.example.learningplatform.presentation.titleBar.TitleBarViewModel
 import com.example.learningplatform.ui.theme.LearningPlatformTheme
@@ -93,6 +95,22 @@ class MainActivity : ComponentActivity() {
                             val lessonId = backStackEntry.arguments?.getInt("lessonId") ?: 0
                             LessonPageScreen(lessonId)
                             titleBarViewModel.updateTitle("Lesson")
+                        }
+                        composable(
+                            "quiz/{quizId}",
+                            arguments = listOf(navArgument("quizId") { type = NavType.IntType })
+                        ) { backStackEntry ->
+                            val quizId = backStackEntry.arguments?.getInt("quizId") ?: 0
+                            QuizPage(quizId, navController)
+                            titleBarViewModel.updateTitle("Quiz")
+                        }
+                        composable(
+                            "quiz_questions/{quizId}",
+                            arguments = listOf(navArgument("quizId") { type = NavType.IntType })
+                        ) { backStackEntry ->
+                            val quizId = backStackEntry.arguments?.getInt("quizId") ?: 0
+                            QuestionPage(quizId, navController)
+                            titleBarViewModel.updateTitle("Quiz Questions")
                         }
                     }
                 }

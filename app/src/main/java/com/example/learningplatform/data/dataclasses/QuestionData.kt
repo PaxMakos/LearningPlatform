@@ -14,6 +14,13 @@ data class Question (
     val question_ID: Int,
     val quiz: Int,
     val question_text: String,
-    val answer_choices: List<String>,
+    val answer_choices: Answer,
     val correct_answer: String
+)
+
+data class Answer(
+    val a: String,
+    val b: String,
+    val c: String,
+    val d: String
 )
