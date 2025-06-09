@@ -10,8 +10,10 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
@@ -27,6 +29,8 @@ import com.example.learningplatform.presentation.loginPage.LoginPageViewModel
 import com.example.learningplatform.presentation.modulePage.ModuleScreen
 import com.example.learningplatform.presentation.quiz.QuestionPage
 import com.example.learningplatform.presentation.quiz.QuizPage
+import com.example.learningplatform.presentation.quiz.QuizResultsPage
+import com.example.learningplatform.presentation.quiz.QuizViewModel
 import com.example.learningplatform.presentation.titleBar.TitleBar
 import com.example.learningplatform.presentation.titleBar.TitleBarViewModel
 import com.example.learningplatform.ui.theme.LearningPlatformTheme
@@ -109,8 +113,24 @@ class MainActivity : ComponentActivity() {
                             arguments = listOf(navArgument("quizId") { type = NavType.IntType })
                         ) { backStackEntry ->
                             val quizId = backStackEntry.arguments?.getInt("quizId") ?: 0
-                            QuestionPage(quizId, navController)
-                            titleBarViewModel.updateTitle("Quiz Questions")
+                            val parentEntry = remember(backStackEntry) {
+                                navController.getBackStackEntry("quiz/{quizId}")
+                            }
+                            val viewModel: QuizViewModel = hiltViewModel(parentEntry)
+                            QuestionPage(quizId, navController, viewModel)
+                            titleBarViewModel.updateTitle("Quiz")
+                        }
+                        composable(
+                            "quiz_results/{quizId}",
+                            arguments = listOf(navArgument("quizId") { type = NavType.IntType })
+                        ) { backStackEntry ->
+                            val quizId = backStackEntry.arguments?.getInt("quizId") ?: 0
+                            val parentEntry = remember(backStackEntry) {
+                                navController.getBackStackEntry("quiz/{quizId}")
+                            }
+                            val viewModel: QuizViewModel = hiltViewModel(parentEntry)
+                            QuizResultsPage(quizId, navController, viewModel)
+                            titleBarViewModel.updateTitle("Quiz Results")
                         }
                     }
                 }

@@ -1,5 +1,7 @@
 package com.example.learningplatform.presentation.quiz
 
+import android.util.Log
+import androidx.compose.runtime.remember
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import com.example.learningplatform.data.dataclasses.Answer
@@ -7,6 +9,7 @@ import com.example.learningplatform.data.dataclasses.Question
 import com.example.learningplatform.data.dataclasses.Quiz
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
+import javax.inject.Singleton
 import kotlin.random.Random
 
 @HiltViewModel
@@ -78,14 +81,12 @@ class QuizViewModel @Inject constructor(
         _questions.addAll(placeholderQuestions)
     }
 
-    fun getNextQuestion(): Question? {
+    fun getNextQuestion() {
         if (_questions.isNotEmpty()) {
             val nextQuestion = Random.nextInt(questions.size)
 
             _currentQuestion.value = questions.removeAt(nextQuestion)
         }
-
-        return null
     }
 
     fun submitAnswer(
@@ -94,6 +95,9 @@ class QuizViewModel @Inject constructor(
         _currentQuestion.value?.let { question ->
             _questionsAndAnswers[question] = answer
         }
+
+        Log.d("QuizViewModel", "Submitted answer: $answer for question: ${_currentQuestion.value?.question_text}")
+        Log.d("QuizViewModel", "Current answers: ${_questionsAndAnswers.size}")
     }
 
 }
