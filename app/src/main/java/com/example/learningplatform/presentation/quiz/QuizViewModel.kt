@@ -1,7 +1,6 @@
 package com.example.learningplatform.presentation.quiz
 
 import android.util.Log
-import androidx.compose.runtime.remember
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import com.example.learningplatform.data.dataclasses.Answer
@@ -9,7 +8,6 @@ import com.example.learningplatform.data.dataclasses.Question
 import com.example.learningplatform.data.dataclasses.Quiz
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
-import javax.inject.Singleton
 import kotlin.random.Random
 
 @HiltViewModel
