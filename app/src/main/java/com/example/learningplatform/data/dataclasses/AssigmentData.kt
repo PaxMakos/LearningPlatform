@@ -1,9 +1,14 @@
 package com.example.learningplatform.data.dataclasses
 
+data class CourseElementsResponse(
+    val status: String,
+    val elements: List<CourseElement>
+)
+
 data class CourseElement(
-    val Id: Int,
-    val Name: String,
-    val Quiz: Boolean,
+    val id: Int,
+    val name: String,
+    val quiz: Boolean,
     val order_number: Int
 )
 

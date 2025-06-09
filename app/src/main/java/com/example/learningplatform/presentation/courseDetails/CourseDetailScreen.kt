@@ -129,7 +129,7 @@ fun CourseDetailScreen(courseId: Int, navController: NavController, viewModel: C
                         horizontalArrangement = Arrangement.SpaceBetween
                     ) {
                         Text(
-                            text = element.Name,
+                            text = element.name,
                             style = TextStyle(
                                 fontSize = 16.sp,
                                 fontWeight = FontWeight.Medium
@@ -138,12 +138,12 @@ fun CourseDetailScreen(courseId: Int, navController: NavController, viewModel: C
                         )
                         Button(
                             onClick = {
-                                if (element.Quiz) {
+                                if (element.quiz) {
                                     //Log.d("CourseDetailScreen", "Quiz details clicked for element ${index + 1}")
-                                    navController.navigate("quiz/${element.Id}")
+                                    navController.navigate("quiz/${element.id}")
                                 } else {
                                     // Log.d("CourseDetailScreen", "Module details clicked for element ${index + 1}")
-                                    navController.navigate("module/${element.Id}")
+                                    navController.navigate("module/${element.id}")
                                 }
                             },
                             modifier = Modifier.padding(end = 16.dp, top =4.dp, bottom = 4.dp)
