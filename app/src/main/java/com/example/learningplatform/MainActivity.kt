@@ -1,6 +1,7 @@
 package com.example.learningplatform
 
 import android.os.Bundle
+import android.util.Log
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
@@ -83,6 +84,8 @@ class MainActivity : ComponentActivity() {
                             val courseId = backStackEntry.arguments?.getString("courseId")?.toInt() ?: 0
                             CourseDetailScreen(courseId, navController)
                             titleBarViewModel.updateTitle("Course Detail")
+
+                            Log.d("MainActivity", "Navigated to CourseDetail with courseId: $courseId")
                         }
                         composable(
                             "module/{moduleId}",

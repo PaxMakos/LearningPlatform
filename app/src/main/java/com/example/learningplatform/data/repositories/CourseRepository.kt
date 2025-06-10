@@ -24,7 +24,7 @@ class CourseRepository @Inject constructor(
         if (response.isSuccessful) {
             response.body()?.let {
                 // Return the course details
-                return it.course
+                return it
             }
         }
 

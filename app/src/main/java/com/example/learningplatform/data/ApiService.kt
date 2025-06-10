@@ -23,10 +23,10 @@ interface CourseService {
     suspend fun getCourses(): Response<List<Course>>
 
     @GET("course/{courseId}/")
-    suspend fun getCourseDetails(@Path("courseId") courseId: Int): Response<CourseResponse>
+    suspend fun getCourseDetails(@Path("courseId") courseId: Int): Response<Course>
 
     @GET("course/{courseId}/elements/")
-    suspend fun getCourseElements(@Path("courseId") courseId: Int): Response<CourseElementsResponse>
+    suspend fun getCourseElements(@Path("courseId") courseId: Int): Response<List<CourseElement>>
 }
 
 interface ModuleService {

@@ -6,7 +6,7 @@ data class CourseResponse(
 )
 
 data class Course(
-    val couse_ID: Int,
+    val course_ID: Int,
     val course_name: String,
     val course_description: String?,
     val course_price: Float,

@@ -64,7 +64,7 @@ fun CoursesListPageScreen(navController: NavController, viewModel: CoursesPageVi
                                 ) {
                                     Button(
                                         onClick = {
-                                            navController.navigate("courseDetail/${course.couse_ID}")
+                                            navController.navigate("courseDetail/${course.course_ID}")
                                         },
                                         modifier = Modifier
                                             .padding(vertical = 8.dp)
@@ -82,7 +82,7 @@ fun CoursesListPageScreen(navController: NavController, viewModel: CoursesPageVi
             }
         }
         is ApiState.Error -> {
-            val error = (coursesState.value as ApiState.Error).message ?: "Unknown error"
+            val error = (coursesState.value as ApiState.Error).message
 
             Box(
                 modifier = Modifier
