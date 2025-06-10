@@ -20,5 +20,14 @@ class ModuleRepository @Inject constructor(
         throw Exception("Failed to fetch modules, response code: ${response.code()}, message: ${response.message()}")
     }
 
-    suspend fun fetchModule
+    suspend fun fetchModule(moduleId: Int): Module {
+        val response = apiService.getModuleDetails(moduleId)
+        if (response.isSuccessful) {
+            response.body()?.let {
+                return it
+            }
+        }
+
+        throw Exception("Failed to fetch module, response code: ${response.code()}, message: ${response.message()}")
+    }
 }

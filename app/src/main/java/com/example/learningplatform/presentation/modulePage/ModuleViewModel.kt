@@ -28,7 +28,21 @@ class ModuleViewModel @Inject constructor(
     fun getModuleDetails(moduleId: Int) {
         viewModelScope.launch {
             try {
-                val moduleResult = moduleRepository.
+                val moduleResult = moduleRepository.fetchModule(moduleId)
+                _module.value = ApiState.Success(moduleResult)
+            } catch (e: Exception) {
+                _module.value = ApiState.Error(e.message ?: "An error occurred while fetching module details")
+            }
+        }
+    }
+
+    fun getModuleLessons(moduleId: Int) {
+        viewModelScope.launch {
+            try {
+                val lessonsResult = assignmentRepository.fetchModuleLessons(moduleId)
+                _lessons.value = ApiState.Success(lessonsResult)
+            } catch (e: Exception) {
+                _lessons.value = ApiState.Error(e.message ?: "An error occurred while fetching module lessons")
             }
         }
     }

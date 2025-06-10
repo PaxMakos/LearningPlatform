@@ -12,6 +12,8 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.livedata.observeAsState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -21,82 +23,108 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.navigation.NavController
+import com.example.learningplatform.data.ApiState
+import com.example.learningplatform.data.dataclasses.Module
+import com.example.learningplatform.data.dataclasses.ModuleLesson
 
 @Composable
 fun ModuleScreen(moduleId: Int, navController: NavController, viewModel: ModuleViewModel = hiltViewModel())
 {
-    // Fetch module details when the screen is first composed
-    viewModel.getModuleDetails(moduleId)
+    val moduleState = viewModel.module.observeAsState(ApiState.Loading)
+    val lessonsState = viewModel.lessons.observeAsState(ApiState.Loading)
 
-    // Get the module and lessons from the ViewModel
-    val module = viewModel.module.value
-    val lessons = viewModel.lessons
+    LaunchedEffect(Unit) {
+        viewModel.getModuleDetails(moduleId)
+        viewModel.getModuleLessons(moduleId)
+    }
 
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .padding(16.dp)
-    ) {
-        if (module == null) {
+    when (moduleState.value) {
+        is ApiState.Loading -> {
             Text(
                 text = "Loading module details...",
-                style = MaterialTheme.typography.headlineMedium,
-                modifier = Modifier.padding(bottom = 16.dp)
+                modifier = Modifier.padding(16.dp),
+                style = TextStyle(fontSize = 16.sp, fontWeight = FontWeight.Medium)
             )
         }
-        else {
-            Text(
-                text = module.module_name ,
-                style = MaterialTheme.typography.headlineMedium,
-                modifier = Modifier.padding(bottom = 16.dp)
-            )
+        is ApiState.Success<*> -> {
+            val module = (moduleState.value as ApiState.Success<Module>).data
 
-            LazyColumn {
-                items(lessons.size) { index ->
-                    val element = lessons[index]
-                    if( element != null) {
-                        Row (
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .padding(start = 2.dp, end = 2.dp)
-                                .border(
-                                    width = 0.5.dp,
-                                    color = Color.Black
-                                ),
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.SpaceBetween
-                        ) {
-                            Text(
-                                text = element.lesson_name,
-                                style = TextStyle(
-                                    fontSize = 16.sp,
-                                    fontWeight = FontWeight.Medium
-                                ),
-                                modifier = Modifier.padding(start = 16.dp)
-                            )
-                            Button (
-                                onClick = {
-                                    navController.navigate("lesson/${element.lesson_ID}")
-                                },
-                                modifier = Modifier.padding(end = 16.dp, top =4.dp, bottom = 4.dp)
-                            ) {
-                                Text(text = "Details")
+            Column(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .padding(16.dp)
+            ) {
+                Text(
+                    text = module.module_name ,
+                    style = MaterialTheme.typography.headlineMedium,
+                    modifier = Modifier.padding(bottom = 16.dp)
+                )
+
+                when (lessonsState.value) {
+                    is ApiState.Loading -> {
+                        Text(
+                            text = "Loading lessons...",
+                            modifier = Modifier.padding(16.dp),
+                            style = TextStyle(fontSize = 16.sp, fontWeight = FontWeight.Medium)
+                        )
+                    }
+                    is ApiState.Success<*> -> {
+                        val lessons = (lessonsState.value as ApiState.Success<List<ModuleLesson>>).data
+
+                        LazyColumn {
+                            items(lessons.size) { index ->
+                                val element = lessons[index]
+                                Row (
+                                    modifier = Modifier
+                                        .fillMaxWidth()
+                                        .padding(start = 2.dp, end = 2.dp)
+                                        .border(
+                                            width = 0.5.dp,
+                                            color = Color.Black
+                                        ),
+                                    verticalAlignment = Alignment.CenterVertically,
+                                    horizontalArrangement = Arrangement.SpaceBetween
+                                ) {
+                                    Text(
+                                        text = element.lesson_name,
+                                        style = TextStyle(
+                                            fontSize = 16.sp,
+                                            fontWeight = FontWeight.Medium
+                                        ),
+                                        modifier = Modifier.padding(start = 16.dp)
+                                    )
+                                    Button (
+                                        onClick = {
+                                            navController.navigate("lesson/${element.lesson_ID}")
+                                        },
+                                        modifier = Modifier.padding(end = 16.dp, top =4.dp, bottom = 4.dp)
+                                    ) {
+                                        Text(text = "Details")
+                                    }
+                                }
                             }
                         }
-                    } else {
+                    }
+                    is ApiState.Error -> {
+                        val errorMessage = (lessonsState.value as ApiState.Error).message
                         Text(
-                            text = "Element ${index + 1}: No details available",
-                            style = TextStyle(
-                                fontSize = 16.sp,
-                                fontWeight = FontWeight.Medium
-                            ),
-                            modifier = Modifier.padding(bottom = 8.dp)
+                            text = "Error: $errorMessage",
+                            modifier = Modifier.padding(16.dp),
+                            style = TextStyle(fontSize = 16.sp, fontWeight = FontWeight.Medium)
                         )
                     }
                 }
             }
-
         }
-
+        is ApiState.Error -> {
+            val errorMessage = (moduleState.value as ApiState.Error).message
+            Text(
+                text = "Error: $errorMessage",
+                modifier = Modifier.padding(16.dp),
+                style = TextStyle(fontSize = 16.sp, fontWeight = FontWeight.Medium)
+            )
+        }
     }
+
+
 }
