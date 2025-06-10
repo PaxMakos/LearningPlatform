@@ -1,10 +1,5 @@
 package com.example.learningplatform.data.dataclasses
 
-data class CoursesResponse(
-    val status: String,
-    val courses: List<Course>
-)
-
 data class CourseResponse(
     val status: String,
     val course: Course

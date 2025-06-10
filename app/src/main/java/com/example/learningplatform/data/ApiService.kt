@@ -20,7 +20,7 @@ interface AuthService {
 
 interface CourseService {
     @GET("courses/")
-    suspend fun getCourses(): Response<CoursesResponse>
+    suspend fun getCourses(): Response<List<Course>>
 
     @GET("course/{courseId}/")
     suspend fun getCourseDetails(@Path("courseId") courseId: Int): Response<CourseResponse>
