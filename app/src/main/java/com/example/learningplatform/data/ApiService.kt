@@ -7,6 +7,7 @@ import retrofit2.http.GET
 import retrofit2.http.Multipart
 import retrofit2.http.POST
 import retrofit2.http.Part
+import retrofit2.http.Path
 
 interface AuthService {
     @Multipart
@@ -22,10 +23,10 @@ interface CourseService {
     suspend fun getCourses(): Response<CoursesResponse>
 
     @GET("course/{courseId}/")
-    suspend fun getCourseDetails(courseId: Int): Response<CourseResponse>
+    suspend fun getCourseDetails(@Path("courseId") courseId: Int): Response<CourseResponse>
 
     @GET("course/{courseId}/elements/")
-    suspend fun getCourseElements(courseId: Int): Response<CourseElementsResponse>
+    suspend fun getCourseElements(@Path("courseId") courseId: Int): Response<CourseElementsResponse>
 }
 
 interface ModuleService {
@@ -33,10 +34,10 @@ interface ModuleService {
     suspend fun getModules(): Response<ModulesResponse>
 
     @GET("module/{moduleId}/")
-    suspend fun getModuleDetails(moduleId: Int): Response<ModuleResponse>
+    suspend fun getModuleDetails(@Path("moduleId") moduleId: Int): Response<ModuleResponse>
 
     @GET("module/{moduleId}/lessons/")
-    suspend fun getModuleLessons(moduleId: Int): Response<ModuleLessonsResponse>
+    suspend fun getModuleLessons(@Path("moduleId")moduleId: Int): Response<ModuleLessonsResponse>
 }
 
 interface QuizService {
@@ -44,10 +45,10 @@ interface QuizService {
     suspend fun getQuizzes(): Response<QuizzesResponse>
 
     @GET("quiz/{quizId}/")
-    suspend fun getQuizDetails(quizId: Int): Response<QuizResponse>
+    suspend fun getQuizDetails(@Path("quizId") quizId: Int): Response<QuizResponse>
 
     @GET("quiz/{quizId}/questions/")
-    suspend fun getQuizQuestions(quizId: Int): Response<QuestionsResponse>
+    suspend fun getQuizQuestions(@Path("quizId") quizId: Int): Response<QuestionsResponse>
 }
 
 interface LessonService {
@@ -55,5 +56,5 @@ interface LessonService {
     suspend fun getLessons(): Response<LessonsResponse>
 
     @GET("lesson/{lessonId}/")
-    suspend fun getLessonDetails(lessonId: Int): Response<LessonResponse>
+    suspend fun getLessonDetails(@Path("lessonId") lessonId: Int): Response<LessonResponse>
 }
