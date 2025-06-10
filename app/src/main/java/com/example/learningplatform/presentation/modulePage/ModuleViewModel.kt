@@ -1,43 +1,35 @@
 package com.example.learningplatform.presentation.modulePage
 
+import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
+import com.example.learningplatform.data.ApiState
 import com.example.learningplatform.data.dataclasses.Module
 import com.example.learningplatform.data.dataclasses.ModuleLesson
+import com.example.learningplatform.data.repositories.AssignmentRepository
+import com.example.learningplatform.data.repositories.ModuleRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.launch
 import javax.inject.Inject
 
 @HiltViewModel
 class ModuleViewModel @Inject constructor(
-
+    private val moduleRepository: ModuleRepository,
+    private val assignmentRepository: AssignmentRepository
 ) : ViewModel() {
-    private val _module = MutableLiveData<Module>()
-    val module = _module
+    private val _module = MutableLiveData<ApiState<Module>>(ApiState.Loading)
+    val module: LiveData<ApiState<Module>> = _module
 
-    private val _lessons = mutableListOf<ModuleLesson?>()
-    val lessons: List<ModuleLesson?> = _lessons
+    private val _lessons = MutableLiveData<ApiState<List<ModuleLesson>>>(ApiState.Loading)
+    val lessons: LiveData<ApiState<List<ModuleLesson>>> = _lessons
 
-    val placeholderModule: Module = Module(
-        1,
-        "Module 1",
-        "Description of module 1",
-    )
-
-    val placeholderLessons: List<ModuleLesson> = listOf(
-        ModuleLesson(1, "Lesson 1", 1),
-        ModuleLesson(2, "Lesson 2", 2),
-        ModuleLesson(3, "Lesson 3", 3),
-        ModuleLesson(4, "Lesson 4", 4)
-    )
 
     fun getModuleDetails(moduleId: Int) {
-        // Simulate fetching module details
-        _module.value = placeholderModule
-
-        // Simulate fetching module lessons
-        _lessons.clear()
-        _lessons.addAll(placeholderLessons)
-
-        // Additional logic to handle module details can be added here
+        viewModelScope.launch {
+            try {
+                val moduleResult = moduleRepository.
+            }
+        }
     }
 }

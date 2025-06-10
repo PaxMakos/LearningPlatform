@@ -31,13 +31,13 @@ interface CourseService {
 
 interface ModuleService {
     @GET("modules/")
-    suspend fun getModules(): Response<ModulesResponse>
+    suspend fun getModules(): Response<List<Module>>
 
     @GET("module/{moduleId}/")
-    suspend fun getModuleDetails(@Path("moduleId") moduleId: Int): Response<ModuleResponse>
+    suspend fun getModuleDetails(@Path("moduleId") moduleId: Int): Response<Module>
 
     @GET("module/{moduleId}/lessons/")
-    suspend fun getModuleLessons(@Path("moduleId")moduleId: Int): Response<ModuleLessonsResponse>
+    suspend fun getModuleLessons(@Path("moduleId")moduleId: Int): Response<List<ModuleLesson>>
 }
 
 interface QuizService {
@@ -45,16 +45,16 @@ interface QuizService {
     suspend fun getQuizzes(): Response<QuizzesResponse>
 
     @GET("quiz/{quizId}/")
-    suspend fun getQuizDetails(@Path("quizId") quizId: Int): Response<QuizResponse>
+    suspend fun getQuizDetails(@Path("quizId") quizId: Int): Response<Quiz>
 
     @GET("quiz/{quizId}/questions/")
-    suspend fun getQuizQuestions(@Path("quizId") quizId: Int): Response<QuestionsResponse>
+    suspend fun getQuizQuestions(@Path("quizId") quizId: Int): Response<List<Question>>
 }
 
 interface LessonService {
     @GET("lessons/")
-    suspend fun getLessons(): Response<LessonsResponse>
+    suspend fun getLessons(): Response<List<Lesson>>
 
     @GET("lesson/{lessonId}/")
-    suspend fun getLessonDetails(@Path("lessonId") lessonId: Int): Response<LessonResponse>
+    suspend fun getLessonDetails(@Path("lessonId") lessonId: Int): Response<Lesson>
 }

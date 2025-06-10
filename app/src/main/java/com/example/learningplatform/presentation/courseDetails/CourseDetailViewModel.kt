@@ -7,8 +7,6 @@ import androidx.lifecycle.viewModelScope
 import com.example.learningplatform.data.ApiState
 import com.example.learningplatform.data.dataclasses.Course
 import com.example.learningplatform.data.dataclasses.CourseElement
-import com.example.learningplatform.data.dataclasses.CourseModule
-import com.example.learningplatform.data.dataclasses.CourseQuiz
 import com.example.learningplatform.data.repositories.AssignmentRepository
 import com.example.learningplatform.data.repositories.CourseRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
