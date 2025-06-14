@@ -15,7 +15,7 @@ class AuthRepository @Inject constructor(
 
         val response = apiService.login(usernameBody, passwordBody)
 
-        Log.d("AuthRepository", "Login response: ${response.code()} - ${response.message()}")
+        //Log.d("AuthRepository", "Login response: ${response.code()} - ${response.message()}")
 
         if (response.isSuccessful) {
             response.body()?.let {

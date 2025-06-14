@@ -47,7 +47,7 @@ class NetworkModule {
     @Singleton
     fun provideRetrofit(okHttpClient: OkHttpClient): Retrofit {
         return Retrofit.Builder()
-            .baseUrl("https://192.168.195.137:8000/api/") // Change this to your server URL
+            .baseUrl("https://192.168.1.27:8000/api/") // Change this to your server URL
             .client(okHttpClient)
             .addConverterFactory(GsonConverterFactory.create())
             .build()
